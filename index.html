@@ -195,12 +195,30 @@ body.zbody.zblackout.nightVision:after{background:radial-gradient(ellipse,transp
 #shd::after{display:none!important}
 #shd i{flex:1;border:1px solid rgba(255,255,255,.45);box-sizing:border-box;border-radius:2px;background:linear-gradient(90deg,#4aa8ff var(--f,0%),rgba(6,12,14,.75) var(--f,0%))}
 #stm{bottom:calc(env(safe-area-inset-bottom,0px) + 48px)!important;width:40%!important;max-width:360px!important;height:13px!important;border:1px solid rgba(255,255,255,.45);border-radius:3px!important;box-sizing:border-box}
-#hudEdit{position:absolute;left:10px;top:calc(env(safe-area-inset-top,0px) + 62px);pointer-events:auto;display:none;padding:6px 10px;font:700 12px system-ui,sans-serif;color:#fff;background:rgba(10,20,22,.55);border:1px solid rgba(255,255,255,.5);border-radius:4px}
-body.touch #hudEdit{display:block}
-#hudEdP{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 12px);transform:translateX(-50%);pointer-events:auto;display:none;width:min(86%,340px);padding:10px;background:rgba(10,20,22,.88);border:1px solid #ffe381;border-radius:4px;font:600 12px system-ui,sans-serif;color:#fff;z-index:50}
-#hudEdP label{display:block;margin:6px 0 2px}#hudEdP input{width:100%}#hudEdP button{margin:8px 6px 0 0;padding:7px 12px;font:700 12px system-ui,sans-serif;background:#ffb703;color:#1a1200;border:0;border-radius:3px}
+#hudEdit{position:absolute;left:10px;top:calc(env(safe-area-inset-top,0px) + 62px);pointer-events:auto;display:none;align-items:center;gap:6px;padding:8px 12px;font:800 12px system-ui,sans-serif;color:#fff;background:rgba(10,20,22,.72);border:1px solid rgba(255,255,255,.55);border-radius:8px;box-shadow:0 2px 10px #0006;cursor:pointer}
+body.touch #hudEdit{display:flex}
+#hudEdP{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 12px);transform:translateX(-50%);pointer-events:auto;display:none;width:min(92%,360px);max-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 24px);overflow:auto;padding:12px;background:rgba(8,16,18,.95);border:1px solid #ffe381;border-radius:10px;font:600 12px system-ui,sans-serif;color:#fff;z-index:50;box-shadow:0 10px 30px #0008;touch-action:pan-y}
+#hudEdP header{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+#hudEdP header b{flex:1;font-size:15px;color:#ffe381;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hudEdP header button{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:#31463f;color:#fff;font:700 16px/1 system-ui,sans-serif}
+#hudEdP p{margin:0 0 8px;color:#c6dccb;font-weight:500;line-height:1.3}
+#hudList{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:8px 0 10px}
+#hudList button{padding:7px 8px;border:1px solid #ffffff2e;border-radius:6px;background:#142824;color:#e8f1e9;font:700 11px system-ui,sans-serif;text-align:left}
+#hudList button[aria-pressed="true"]{border-color:#7ee2a8;background:#1d4433;color:#d5ffdd;box-shadow:0 0 0 1px #7ee2a855}
+.hudRow{margin:7px 0}.hudRow label{display:flex;justify-content:space-between;gap:8px;margin-bottom:3px;color:#dfe8df}.hudRow output{color:#ffe381;font-variant-numeric:tabular-nums}
+#hudEdP input[type=range]{width:100%;accent-color:#ffb703}
+#hudEdP .hudActions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#hudEdP .hudActions button{flex:1 1 auto;margin:0;padding:9px 10px;border:0;border-radius:6px;background:#ffb703;color:#1a1200;font:800 12px system-ui,sans-serif}
+#hudEdP .hudActions button.sec{background:#31463f;color:#f4efe2}
+#hudEdP.min{padding:4px 8px;overflow:hidden}
+#hudEdP.min header{margin-bottom:0}
+#hudEdP.min header b{font-size:13px}
+#hudEdP.min p,#hudEdP.min #hudList,#hudEdP.min .hudRow,#hudEdP.min .hudActions{display:none}
 body.hudEditing #hudEdP{display:block}body.hudEditing #hudEdit{display:none}
-body.hudEditing .b{outline:2px dashed #ffe381}
+body:not(.playing) #hudEdP{display:none!important}
+body.hudEditing .hudTarget{outline:2px dashed #ffe381;outline-offset:2px;cursor:grab;touch-action:none!important}
+body.hudEditing .hudTarget:active{transform:none}
+body.hudEditing .hudTarget.hudSel{outline:3px solid #7ee2a8;box-shadow:0 0 0 4px #7ee2a833}
 /* v54: barra de armas, estamina e mochila */
 #slots{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 50px);display:flex;gap:6px;font-family:"Bahnschrift","Arial Narrow","Roboto Condensed",system-ui,sans-serif}
 #slots button{pointer-events:auto;position:relative;width:108px;height:58px;padding:0;color:#fff;font:inherit;background:linear-gradient(180deg,rgba(32,48,52,.82),rgba(7,13,16,.88));border:1px solid rgba(255,255,255,.18);border-radius:9px;box-shadow:0 3px 10px rgba(0,0,0,.4);cursor:pointer;overflow:hidden;transition:transform .15s,border-color .15s}
@@ -389,7 +407,7 @@ function mkGrass(g,c,cx,cz){if(!c||c.urban||isArenaX(cx*CS))return;
  for(let n=0;n<34;n++){const px=ox+r()*CS,pz=oz+r()*CS,m=5+(r()*9|0),rad=2+r()*4;for(let k=0;k<m;k++){const a=r()*6.283,d=rad*Math.sqrt(r());put(px+Math.cos(a)*d,pz+Math.sin(a)*d,1.1)}}
  const L=zLodGroups(g),pl=o=>{_dm.position.set(o.x,0,o.z);_dm.rotation.set(0,o.v*6283%6.283,0);_dm.scale.setScalar(o.s)};
  zPut(L.hi,ZG.g1,zmGrass,sets[0],pl,false);zPut(L.hi,ZG.g2,zmGrass,sets[1],pl,false)}
-if(matchMedia('(pointer:coarse)').matches)document.body.classList.add('touch');addEventListener('touchstart',()=>document.body.classList.add('touch'),{once:true,passive:true});addEventListener('pointerdown',e=>{if(e.pointerType=='mouse')document.body.classList.remove('touch')});
+if(matchMedia('(pointer:coarse)').matches)document.body.classList.add('touch');addEventListener('touchstart',()=>document.body.classList.add('touch'),{once:true,passive:true});addEventListener('pointerdown',e=>{if(e.pointerType=='mouse'&&!document.body.classList.contains('hudEditing'))document.body.classList.remove('touch')});
 const R=document.getElementById('c'),ren=new T.WebGLRenderer({canvas:R,antialias:false});
 ren.setPixelRatio(Math.min(devicePixelRatio,1.5));ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFShadowMap;ren.toneMapping=T.ACESFilmicToneMapping;ren.toneMappingExposure=1.2;
 const sc=new T.Scene(),cam=new T.PerspectiveCamera(75,1,.1,420);
@@ -1078,7 +1096,7 @@ R.addEventListener('click',()=>{if(state=='play'&&!matchMedia('(pointer:coarse)'
 addEventListener('mousemove',e=>{if(!document.pointerLockElement&&state=='play'&&(e.buttons&1)&&!document.body.classList.contains('touch')){P.yaw-=e.movementX*.004*settings.mouse;P.pit=Math.max(-1.5,Math.min(1.5,P.pit-e.movementY*.004*settings.mouse))}if(document.pointerLockElement){P.yaw-=e.movementX*.0022*settings.mouse;P.pit=Math.max(-1.5,Math.min(1.5,P.pit-e.movementY*.0022*settings.mouse))}});
 addEventListener('mousedown',e=>{if(state!='play'||mochOpen||e.target.closest?.('#trainingHud,#slots,#nightVisionButton,#inspectButton')||document.body.classList.contains('touch'))return;if(e.button==0){ft=true;if(!document.pointerLockElement)plock()}if(e.button==2)aim=true});addEventListener('mouseup',e=>{if(e.button==0)ft=false;if(e.button==2)aim=false});addEventListener('contextmenu',e=>e.preventDefault());
 function bind(id,d,u){const e=$(id);e.addEventListener('touchstart',ev=>{ev.preventDefault();ev.stopPropagation();d()},{passive:false});e.addEventListener('touchend',ev=>{ev.preventDefault();u&&u()})}
-{const e=$('bf');e.addEventListener('touchstart',ev=>{ev.preventDefault();ev.stopPropagation();ft=true;const t=ev.changedTouches[0];if(look==null)look={id:t.identifier,x:t.clientX,y:t.clientY}},{passive:false});e.addEventListener('touchend',ev=>{ev.preventDefault();ft=false})}bind('bj',()=>{key.Space=1},()=>key.Space=0);bind('bch',()=>{if(P.inPlane)jumpPlane();else toggleChute()});bind('bc',()=>{P.cr=!P.cr;STM.slide()});bind('ba',()=>aim=!aim);bind('bheal',()=>healKey());bind('bshd',()=>shieldKey());bind('brl',()=>beginReload());bind('bn',()=>cycleW(1));bind('bd',()=>useK());
+{const e=$('bf');e.addEventListener('touchstart',ev=>{ev.preventDefault();ev.stopPropagation();ft=true;const t=ev.changedTouches[0];if(look==null)look={id:t.identifier,x:t.clientX,y:t.clientY}},{passive:false});e.addEventListener('touchend',ev=>{ev.preventDefault();ft=false})}bind('bj',()=>{key.Space=1},()=>key.Space=0);bind('bch',()=>{if(P.inPlane)jumpPlane();else toggleChute()});bind('bc',()=>{P.cr=!P.cr;STM.slide()});bind('ba',()=>aim=!aim);bind('bheal',()=>healKey());bind('bshd',()=>shieldKey());bind('brl',()=>{const w=W[wi];if(!w.melee&&ammo[wi]>=w.mag){inspectHeldWeapon()}else{beginReload()}});bind('bn',()=>cycleW(1));bind('bd',()=>useK());
 addEventListener('touchstart',e=>{if(state!='play'||mapOpen||mochOpen)return;for(const t of e.changedTouches){if(t.target.classList.contains('b')||t.target.closest('#trainingHud,#slots'))continue;if(t.clientX<innerWidth*.4&&jt==null)jt={id:t.identifier,x:t.clientX,y:t.clientY};else if(look==null)look={id:t.identifier,x:t.clientX,y:t.clientY}}},{passive:true});
 addEventListener('touchmove',e=>{for(const t of e.changedTouches){if(jt&&t.identifier==jt.id){let dx=(t.clientX-jt.x)/45,dy=(t.clientY-jt.y)/45,l=Math.hypot(dx,dy);if(l>1){dx/=l;dy/=l}jx=dx;jz=dy;$('knob').style.transform=`translate(${dx*35}px,${dy*35}px)`}
  if(look&&t.identifier==look.id){P.yaw-=(t.clientX-look.x)*.006*settings.touch;P.pit=Math.max(-1.5,Math.min(1.5,P.pit-(t.clientY-look.y)*.006*settings.touch));look.x=t.clientX;look.y=t.clientY}}},{passive:true});
@@ -3127,22 +3145,45 @@ function hitTick(dt){
   if(vis){n.el.style.left=Math.max(4,Math.min(96,(hitV.x+1)*50))+'%';n.el.style.top=Math.max(14,Math.min(80,(1-hitV.y)*50-n.t*5))+'%';n.el.style.opacity=n.t<.75?1:Math.max(0,(1.1-n.t)/.35)}}}
 function hitReset(){for(const n of hitNums.values())n.el.remove();hitNums.clear();hitPend=null;dmgTotal=dmgRun=dmgRunT=hmT=0;$('hm').className='';$('dmgc').className=''}
 
-/* ===== v52: editor de HUD ===== */
+/* ===== v55: editor de HUD ===== */
 (function(){
- const IDS=['bf','bj','bc','ba','bheal','bshd','bn','bd'],K='ilhaHudLayout';let cfg={pos:{},size:1,op:1},edit=false,drag=null;
- try{Object.assign(cfg,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+ const K='ilhaHudLayout';
+ const META=[['bf','Mira'],['bj','Pular'],['bc','Agachar'],['ba','Mirar'],['bheal','Curar'],['bshd','Escudo'],['brl','Recarga'],['bn','Trocar'],['bd','Usar'],['inspectButton','Inspecionar']];
+ const IDS=META.map(m=>m[0]),BASE={bf:92,bj:60,bc:50,ba:56,bheal:54,bshd:54,brl:54,bn:46,bd:46},PROPS=['width','height','opacity','right','bottom','left','top'],els=new Map(),orig=new Map();
+ IDS.forEach(id=>{const e=$(id);if(!e)return;els.set(id,e);const s={};PROPS.forEach(p=>s[p]=[e.style.getPropertyValue(p),e.style.getPropertyPriority(p)]);orig.set(id,s);e.classList.add('hudTarget')});
+ let cfg={pos:{},size:1,op:1},edit=false,drag=null,selected=null;
+ try{const raw=JSON.parse(localStorage.getItem(K)||'{}');if(raw&&typeof raw==='object'){if(isFinite(raw.size))cfg.size=clamp(raw.size,.6,1.6);if(isFinite(raw.op))cfg.op=clamp(raw.op,.3,1);const pos=raw.pos||{};for(const id in pos){if(!els.has(id))continue;const v=pos[id];if(Array.isArray(v)&&v.length>1)cfg.pos[id]={rx:clamp(v[0]/Math.max(1,innerWidth),0,1),ry:clamp(v[1]/Math.max(1,innerHeight),0,1)};else if(v&&typeof v==='object'&&isFinite(v.rx)&&isFinite(v.ry))cfg.pos[id]={rx:clamp(+v.rx,0,1),ry:clamp(+v.ry,0,1)}}}}catch(e){}
  const save=()=>{try{localStorage.setItem(K,JSON.stringify(cfg))}catch(e){}};
- function apply(){IDS.forEach(i=>{const e=$(i);if(!e)return;const b=i=='bf'?76:58,p=cfg.pos[i];e.style.width=e.style.height=b*cfg.size+'px';e.style.opacity=cfg.op<1?cfg.op:'';if(p){e.style.right=p[0]+'px';e.style.bottom=p[1]+'px';e.style.left='auto';e.style.top='auto'}})}
- document.getElementById('hud').insertAdjacentHTML('beforeend','<div id="hudEdit">✎ HUD</div><div id="hudEdP"><b>Editar HUD</b> · arraste os botões<label>Tamanho dos botões<input id="hSz" type="range" min=".6" max="1.6" step=".05"></label><label>Opacidade<input id="hOp" type="range" min=".3" max="1" step=".05"></label><button id="hRs">Redefinir</button><button id="hOk">Pronto</button></div>');
+ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+ const label=id=>{const m=META.find(x=>x[0]===id);return m?m[1]:id};
+ function restoreProp(e,s,p){const v=s[p];if(v&&v[0])e.style.setProperty(p,v[0],v[1]);else e.style.removeProperty(p)}
+ function applyOne(id){const e=els.get(id);if(!e)return;const s=orig.get(id);if(id!=='inspectButton'&&cfg.size!==1){const b=BASE[id]||58;e.style.setProperty('width',Math.round(b*cfg.size)+'px','important');e.style.setProperty('height',Math.round(b*cfg.size)+'px','important')}else{restoreProp(e,s,'width');restoreProp(e,s,'height')}if(cfg.op<1)e.style.setProperty('opacity',cfg.op,'important');else restoreProp(e,s,'opacity');const p=cfg.pos[id];if(p){const w=e.offsetWidth||(id==='inspectButton'?104:BASE[id]||58),h=e.offsetHeight||(id==='inspectButton'?44:BASE[id]||58),r=clamp(p.rx*innerWidth,0,Math.max(0,innerWidth-w)),b=clamp(p.ry*innerHeight,0,Math.max(0,innerHeight-h));e.style.setProperty('right',Math.round(r)+'px','important');e.style.setProperty('bottom',Math.round(b)+'px','important');e.style.setProperty('left','auto','important');e.style.setProperty('top','auto','important')}else{restoreProp(e,s,'right');restoreProp(e,s,'bottom');restoreProp(e,s,'left');restoreProp(e,s,'top')}}
+ function updatePanel(){const sv=$('hSzV'),ov=$('hOpV'),tip=$('hudTip'),list=$('hudList'),title=$('hudTitle');if(sv)sv.textContent=Math.round(cfg.size*100)+'%';if(ov)ov.textContent=Math.round(cfg.op*100)+'%';if(title)title.textContent=selected?'Editor de HUD · '+label(selected):'Editor de HUD';if(tip)tip.textContent=selected?'Selecionado: '+label(selected)+' · arraste para mover ou use ▾ para liberar a tela.':'Arraste qualquer botão para reposicionar.';if(list)for(const b of list.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.hudId===selected?'true':'false')}
+ function apply(){IDS.forEach(applyOne);updatePanel()}
+ function select(id){if(!els.has(id))return;selected=id;IDS.forEach(i=>{const e=els.get(i);if(e)e.classList.toggle('hudSel',i===id)});const b=$('hudList')?.querySelector('[data-hud-id="'+id+'"]');if(b&&b.scrollIntoView)b.scrollIntoView({block:'nearest'});updatePanel()}
+ function openEditor(){document.exitPointerLock?.();edit=true;document.body.classList.add('hudEditing');apply()}
+ function closeEditor(){edit=false;drag=null;document.body.classList.remove('hudEditing');save()}
+ function resetAll(){cfg={pos:{},size:1,op:1};selected=null;IDS.forEach(i=>{const e=els.get(i);if(e)e.classList.remove('hudSel')});if(sz)sz.value=1;if(op)op.value=1;apply();save()}
+ function resetSelected(){if(!selected)return;delete cfg.pos[selected];applyOne(selected);save();updatePanel()}
+ document.getElementById('hud').insertAdjacentHTML('beforeend','<div id="hudEdit" role="button" tabindex="0" aria-label="Editar HUD">✎ Editar HUD</div>');
+ document.body.insertAdjacentHTML('beforeend',`<div id="hudEdP" role="dialog" aria-label="Editor de HUD"><header><b id="hudTitle">Editor de HUD</b><button type="button" id="hMin" aria-label="Minimizar painel" aria-expanded="true">▾</button><button type="button" id="hClose" aria-label="Fechar">✕</button></header><p id="hudTip">Arraste qualquer botão para reposicionar.</p><div id="hudList">${META.map(([id,lb])=>`<button type="button" data-hud-id="${id}" aria-pressed="false">${lb}</button>`).join('')}</div><div class="hudRow"><label for="hSz">Tamanho dos botões <output id="hSzV"></output></label><input id="hSz" type="range" min=".6" max="1.6" step=".05"></div><div class="hudRow"><label for="hOp">Opacidade <output id="hOpV"></output></label><input id="hOp" type="range" min=".3" max="1" step=".05"></div><div class="hudActions"><button type="button" id="hRsSel" class="sec">Resetar posição</button><button type="button" id="hRs" class="sec">Resetar tudo</button><button type="button" id="hOk">Pronto</button></div></div>`);
  const sz=$('hSz'),op=$('hOp');sz.value=cfg.size;op.value=cfg.op;
  sz.oninput=()=>{cfg.size=+sz.value;apply();save()};op.oninput=()=>{cfg.op=+op.value;apply();save()};
- $('hudEdit').onclick=()=>{edit=true;document.body.classList.add('hudEditing')};
- $('hOk').onclick=()=>{edit=false;drag=null;document.body.classList.remove('hudEditing');save()};
- $('hRs').onclick=()=>{cfg={pos:{},size:1,op:1};sz.value=1;op.value=1;IDS.forEach(i=>{const e=$(i);e.style.cssText=e.dataset.o});save();apply()};
- IDS.forEach(i=>{const e=$(i);e.dataset.o=e.getAttribute('style')||''});
- addEventListener('touchstart',e=>{if(!edit)return;const t=e.changedTouches[0],el=t.target;if(el.closest&&el.closest('#hudEdP,#hudEdit'))return;e.preventDefault();e.stopPropagation();const b=el.closest&&el.closest('.b');if(b&&IDS.includes(b.id)&&!drag)drag={id:b.id,tid:t.identifier}},{capture:true,passive:false});
- addEventListener('touchmove',e=>{if(!edit||!drag)return;for(const t of e.changedTouches)if(t.identifier==drag.tid){e.preventDefault();e.stopPropagation();const el=$(drag.id),w=el.offsetWidth,h=el.offsetHeight;cfg.pos[drag.id]=[Math.round(Math.max(0,Math.min(innerWidth-w,innerWidth-t.clientX-w/2))),Math.round(Math.max(0,Math.min(innerHeight-h,innerHeight-t.clientY-h/2)))];apply()}},{capture:true,passive:false});
- addEventListener('touchend',e=>{if(!edit)return;for(const t of e.changedTouches)if(drag&&t.identifier==drag.tid){drag=null;save()}if(!(e.target.closest&&e.target.closest('#hudEdP,#hudEdit')))e.stopPropagation()},{capture:true});
+ $('hudEdit').onclick=openEditor;$('hudEdit').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEditor()}};
+ $('hOk').onclick=closeEditor;$('hClose').onclick=closeEditor;
+ $('hMin').onclick=()=>{const p=$('hudEdP'),min=p.classList.toggle('min');$('hMin').textContent=min?'▴':'▾';$('hMin').setAttribute('aria-expanded',String(!min));$('hMin').setAttribute('aria-label',min?'Expandir painel':'Minimizar painel')};
+ $('hRsSel').onclick=resetSelected;$('hRs').onclick=resetAll;
+ $('hudList').onclick=e=>{const b=e.target.closest&&e.target.closest('[data-hud-id]');if(b)select(b.dataset.hudId)};
+ function editable(t){const el=t&&t.closest&&t.closest('.hudTarget');return el&&els.has(el.id)?el:null}
+ addEventListener('pointerdown',e=>{if(!edit||!document.body.classList.contains('playing'))return;if(e.target.closest&&e.target.closest('#hudEdP,#hudEdit'))return;let el=editable(e.target);const selEl=selected&&els.get(selected);if(selEl&&selEl!==el){const sr=selEl.getBoundingClientRect();if(e.clientX>=sr.left-8&&e.clientX<=sr.right+8&&e.clientY>=sr.top-8&&e.clientY<=sr.bottom+8)el=selEl}if(!el){e.preventDefault();e.stopPropagation();return}e.preventDefault();e.stopPropagation();select(el.id);const r=el.getBoundingClientRect();drag={id:el.id,pid:e.pointerId,dx:e.clientX-(r.left+r.width/2),dy:e.clientY-(r.top+r.height/2)}},{capture:true,passive:false});
+ addEventListener('pointermove',e=>{if(!edit||!drag||e.pointerId!==drag.pid)return;const el=els.get(drag.id);if(!el)return;e.preventDefault();e.stopPropagation();const w=el.offsetWidth||(drag.id==='inspectButton'?104:BASE[drag.id]||58),h=el.offsetHeight||(drag.id==='inspectButton'?44:BASE[drag.id]||58),cx=clamp(e.clientX-drag.dx,w/2,Math.max(w/2,innerWidth-w/2)),cy=clamp(e.clientY-drag.dy,h/2,Math.max(h/2,innerHeight-h/2)),r=clamp(innerWidth-cx-w/2,0,Math.max(0,innerWidth-w)),b=clamp(innerHeight-cy-h/2,0,Math.max(0,innerHeight-h));cfg.pos[drag.id]={rx:r/innerWidth,ry:b/innerHeight};applyOne(drag.id)},{capture:true,passive:false});
+ function endDrag(e){if(!drag||e.pointerId!==drag.pid)return;if(edit){e.preventDefault();e.stopPropagation()}drag=null;save()}
+ addEventListener('pointerup',endDrag,{capture:true});addEventListener('pointercancel',endDrag,{capture:true});
+ addEventListener('touchstart',e=>{if(!edit||!document.body.classList.contains('playing'))return;if(e.target.closest&&e.target.closest('#hudEdP,#hudEdit'))return;e.preventDefault();e.stopPropagation()},{capture:true,passive:false});
+ addEventListener('mousedown',e=>{if(!edit||!document.body.classList.contains('playing'))return;if(e.target.closest&&e.target.closest('#hudEdP,#hudEdit'))return;e.preventDefault();e.stopPropagation()},{capture:true});
+ addEventListener('keydown',e=>{if(!edit)return;if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeEditor();return}if(!selected||!e.key.startsWith('Arrow')||(e.target.closest&&e.target.closest('#hudEdP,#hudEdit')))return;const el=els.get(selected);if(!el)return;e.preventDefault();e.stopPropagation();const p=cfg.pos[selected]||(()=>{const r=el.getBoundingClientRect();return{rx:clamp((innerWidth-r.right)/innerWidth,0,1),ry:clamp((innerHeight-r.bottom)/innerHeight,0,1)}})(),step=e.shiftKey?12:4,r=clamp(p.rx*innerWidth+(e.key==='ArrowLeft'?step:e.key==='ArrowRight'?-step:0),0,Math.max(0,innerWidth-el.offsetWidth)),b=clamp(p.ry*innerHeight+(e.key==='ArrowUp'?step:e.key==='ArrowDown'?-step:0),0,Math.max(0,innerHeight-el.offsetHeight));cfg.pos[selected]={rx:r/innerWidth,ry:b/innerHeight};applyOne(selected);save()},{capture:true});
+ const relayout=()=>{if(edit||Object.keys(cfg.pos).length)requestAnimationFrame(apply)};addEventListener('resize',relayout);addEventListener('orientationchange',relayout);
+ let wasPlaying=document.body.classList.contains('playing');if('MutationObserver' in window)new MutationObserver(()=>{const playing=document.body.classList.contains('playing');if(playing===wasPlaying)return;wasPlaying=playing;if(!playing){if(edit)closeEditor();return}requestAnimationFrame(apply)}).observe(document.body,{attributes:true,attributeFilter:['class']});
  apply();
 })();
 requestAnimationFrame(loop);
