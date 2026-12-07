@@ -9,7 +9,7 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 #hud{position:fixed;inset:0;pointer-events:none;padding:env(safe-area-inset-top,0) 10px env(safe-area-inset-bottom,0)}
 #dmg{position:absolute;inset:0;box-shadow:inset 0 0 120px 30px var(--bad);opacity:0;transition:opacity .3s}
 .b{position:fixed;width:58px;height:58px;border-radius:50%;background:var(--glass);border:2px solid rgba(255,255,255,.5);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;pointer-events:auto}
-.b:active{background:rgba(255,183,3,.6)}
+.b.down{background:rgba(255,183,3,.6)}
 #touch{display:none}body.touch #touch{display:block}body.touch #pc{display:none}
 #pc{position:absolute;left:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);font-size:12px;background:var(--glass);padding:5px 9px;border-radius:8px}
 #joy{position:fixed;left:30px;bottom:30px;width:110px;height:110px;border-radius:50%;border:2px solid rgba(255,255,255,.3);pointer-events:none}
@@ -60,7 +60,7 @@ body.touch #wn{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 8px)}
 #bomb{position:absolute;top:calc(env(safe-area-inset-top,0px) + 42px);left:50%;transform:translateX(-50%);padding:6px 16px;border-radius:4px;background:rgba(160,18,18,.9);border-left:4px solid #ff6b5a;color:#fff;font:800 14px "Bahnschrift","Arial Narrow","Roboto Condensed",system-ui,sans-serif;white-space:nowrap;animation:pulse .6s infinite alternate}
 #barr{display:inline-block;font-style:normal;margin-right:8px;color:#ffd0c8}#bdist{font-style:normal;opacity:.85;margin-left:8px;font-weight:600}
 .b{width:54px;height:54px;border-radius:50%;background:rgba(10,18,22,.62);border:1.5px solid rgba(255,255,255,.35);font:700 11px "Bahnschrift","Arial Narrow","Roboto Condensed",system-ui,sans-serif;letter-spacing:.3px;backdrop-filter:blur(3px);box-shadow:0 2px 8px rgba(0,0,0,.35)}
-.b:active{background:rgba(255,183,3,.65);transform:scale(.94)}
+.b.down{background:rgba(255,183,3,.65);transform:scale(.94)}
 #bf{right:24px!important;bottom:28px!important;width:92px!important;height:92px!important;font-size:30px!important;background:rgba(229,72,77,.55)!important;border-color:rgba(255,255,255,.7)}
 #bj{right:128px!important;bottom:26px!important;width:60px!important;height:60px!important}
 #bc{right:126px!important;bottom:94px!important;width:50px!important;height:50px!important}
@@ -179,6 +179,7 @@ body.zbody.zblackout:after{background:radial-gradient(ellipse at 50% 49%,#cfe4ca
 #touch #nightVisionButton{display:none;position:absolute;right:16px;top:calc(env(safe-area-inset-top,0px) + 110px);min-width:52px;min-height:46px;padding:6px 9px;pointer-events:auto;touch-action:manipulation;color:#eee;background:#14201ddd;border:1px solid #94b1a0;border-radius:8px;font:700 12px system-ui}
 body.zombieActive #touch #nightVisionButton{display:block}
 #touch #nightVisionButton[aria-pressed="true"]{background:#284e36;border-color:#9aefad;color:#d5ffdd}
+#inspectButton.down{filter:brightness(1.35);transform:scale(.97)}
 #touch #brl{right:190px;bottom:180px}
 #bodycamStamp{display:none;position:fixed;top:16px;right:18px;z-index:3;pointer-events:none;color:#e3e8df;font:12px ui-monospace,monospace;letter-spacing:.09em;text-shadow:0 1px 4px black}
 body.zbody #bodycamStamp{display:flex;gap:11px;align-items:center}
@@ -243,7 +244,7 @@ body.touch #slots svg{top:9px;width:52px;height:21px}body.touch #slots span{font
 #hud #tip{top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 146px)!important}
 #pc{max-width:calc(50% - 215px);line-height:1.4}
 #moch button{white-space:nowrap}
-#bn{right:190px!important;bottom:170px!important}
+#bn{right:190px!important;bottom:244px!important}
 @media(max-width:700px){body.touch #slots button.bagbtn span{font-size:8.5px;left:1px;right:1px;text-overflow:clip}#hud #stm{left:calc(50% - min(20%,180px) - 15px)!important}}
 .mw figure{margin:0;flex:none;width:58px}.mw figure svg{display:block;width:58px;height:23px;fill:#dfe8e6}.mw.on figure svg{fill:#ffdf8a}.mw .mtx{margin-right:auto}
 #moch{display:none;position:fixed;inset:0;z-index:8;align-items:center;justify-content:center;background:rgba(4,9,12,.6);padding:10px;box-sizing:border-box;font:13px system-ui,sans-serif;color:#f4efe2}
@@ -298,7 +299,7 @@ body.using #hud #useb{bottom:calc(env(safe-area-inset-bottom,0px) + 52px)}
 <canvas id="c"></canvas>
 <div id="hud"><div id="bodycamStamp" aria-hidden="true"><span>● REC</span><time>00:00</time><small>CAM 01</small></div><div id="zombieHud" hidden></div><div id="routeInfo" style="position:absolute;top:40px;left:50%;transform:translateX(-50%);color:#ffe381;text-shadow:0 1px 4px #000;font-size:12px"></div><div id="hitArrow" hidden><span>▲</span></div><div id="duelHud" hidden></div><div id="scope"></div><div class="stat"><span id="aliveStat"><small>Vivos</small><b id="al">100</b></span><span><small>Abates</small><b id="kl">0</b></span><span id="stormStat"><small>Tempestade (m)</small><b id="st">0</b></span><span style="display:none"><small>Material</small><b id="mt">0</b></span></div><div id="wn">Fuzil</div><canvas id="cmp" width="420" height="26"></canvas><canvas id="mm" class="b" width="240" height="240"></canvas>
 <div id="msg"></div><div id="bomb" style="display:none"><i id="barr">▲</i><span id="bt"></span><em id="bdist"></em></div><div id="kf" style="position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);right:10px;text-align:right;font-size:13px;font-weight:700;text-shadow:0 1px 4px #000"></div><div id="tip" style="position:absolute;bottom:62px;width:100%;text-align:center;font-weight:700;text-shadow:0 2px 6px #000"></div><div id="pc">WASD andar · Shift correr (estamina) · C correndo: deslizar · Espaço pular · M1 atirar · M2 mirar · E parede · V rampa · 1/2/3/Q/roda armas · I mochila · J inspecionar · F interagir · M mapa</div><div id="xh"></div><div id="hp"><div id="hpb"></div></div><div id="wtr" style="position:absolute;inset:0;background:rgba(20,90,170,.3);display:none"></div><div id="dmg"></div></div>
-<div id="touch"><button type="button" id="inspectButton" style="position:absolute;right:16px;top:calc(env(safe-area-inset-top,0px) + 164px);pointer-events:auto;min-height:44px;border-radius:8px;background:#14201ddd;color:#fff;border:1px solid #94b1a0">Inspecionar</button><button type="button" id="nightVisionButton" aria-label="Visão noturna" aria-pressed="false">Visão noturna</button><div id="joy"><div id="knob"></div></div>
+<div id="touch"><button type="button" id="inspectButton" style="position:absolute;right:16px;top:calc(env(safe-area-inset-top,0px) + 36px);pointer-events:auto;min-height:44px;border-radius:8px;background:#14201ddd;color:#fff;border:1px solid #94b1a0">Inspecionar</button><button type="button" id="nightVisionButton" aria-label="Visão noturna" aria-pressed="false">Visão noturna</button><div id="joy"><div id="knob"></div></div>
 <div class="b" id="bf" style="right:30px;bottom:90px;width:76px;height:76px">⌖</div>
 <div class="b" id="bj" style="right:120px;bottom:40px">Pular</div>
 <div class="b" id="bc" style="right:120px;bottom:110px">Agachar</div>
@@ -1080,10 +1081,13 @@ function finishDuelRound(win,cause){
 function bp(){try{LB.ui()}catch(e){}}
 try{bp()}catch(e){}
 // ---- entrada ----
-let ft=false,jx=0,jz=0,look=null,jt=null;
+let ft=false,jx=0,jz=0,look=null,jt=null,plook=null;
+const BTN_RELEASES=[];
+function releaseAllButtons(){for(const f of BTN_RELEASES)f()}
 function clearControls(){
  for(const code of Object.keys(key))key[code]=0;
- ft=false;aim=false;jx=jz=0;look=jt=null;$('knob').style.transform='';
+ releaseAllButtons();
+ ft=false;aim=false;jx=jz=0;look=jt=null;plook=null;$('knob').style.transform='';
 }
 addEventListener('blur',clearControls);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearControls()});
@@ -1095,12 +1099,31 @@ addEventListener('keyup',e=>key[e.code]=0);
 R.addEventListener('click',()=>{if(state=='play'&&!matchMedia('(pointer:coarse)').matches)plock()});
 addEventListener('mousemove',e=>{if(!document.pointerLockElement&&state=='play'&&(e.buttons&1)&&!document.body.classList.contains('touch')){P.yaw-=e.movementX*.004*settings.mouse;P.pit=Math.max(-1.5,Math.min(1.5,P.pit-e.movementY*.004*settings.mouse))}if(document.pointerLockElement){P.yaw-=e.movementX*.0022*settings.mouse;P.pit=Math.max(-1.5,Math.min(1.5,P.pit-e.movementY*.0022*settings.mouse))}});
 addEventListener('mousedown',e=>{if(state!='play'||mochOpen||e.target.closest?.('#trainingHud,#slots,#nightVisionButton,#inspectButton')||document.body.classList.contains('touch'))return;if(e.button==0){ft=true;if(!document.pointerLockElement)plock()}if(e.button==2)aim=true});addEventListener('mouseup',e=>{if(e.button==0)ft=false;if(e.button==2)aim=false});addEventListener('contextmenu',e=>e.preventDefault());
-function bind(id,d,u){const e=$(id);e.addEventListener('touchstart',ev=>{ev.preventDefault();ev.stopPropagation();d()},{passive:false});e.addEventListener('touchend',ev=>{ev.preventDefault();u&&u()})}
-{const e=$('bf');e.addEventListener('touchstart',ev=>{ev.preventDefault();ev.stopPropagation();ft=true;const t=ev.changedTouches[0];if(look==null)look={id:t.identifier,x:t.clientX,y:t.clientY}},{passive:false});e.addEventListener('touchend',ev=>{ev.preventDefault();ft=false})}bind('bj',()=>{key.Space=1},()=>key.Space=0);bind('bch',()=>{if(P.inPlane)jumpPlane();else toggleChute()});bind('bc',()=>{P.cr=!P.cr;STM.slide()});bind('ba',()=>aim=!aim);bind('bheal',()=>healKey());bind('bshd',()=>shieldKey());bind('brl',()=>{const w=W[wi];if(!w.melee&&ammo[wi]>=w.mag){inspectHeldWeapon()}else{beginReload()}});bind('bn',()=>cycleW(1));bind('bd',()=>useK());
+function bind(id,d,u){
+ const e=$(id),pids=new Set();
+ const down=ev=>{if(pids.has(ev.pointerId))return;ev.preventDefault();pids.add(ev.pointerId);e.classList.add('down');try{e.setPointerCapture(ev.pointerId)}catch(_){}if(pids.size===1)d()};
+ const up=ev=>{if(!pids.delete(ev.pointerId))return;if(!pids.size){e.classList.remove('down');u&&u()}};
+ const release=()=>{if(!pids.size)return;pids.clear();e.classList.remove('down');u&&u()};
+ BTN_RELEASES.push(release);
+ e.addEventListener('pointerdown',down,{passive:false});
+ e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up);e.addEventListener('lostpointercapture',up);
+}
+{
+ const e=$('bf'),pids=new Set();
+ const down=ev=>{if(pids.has(ev.pointerId))return;ev.preventDefault();pids.add(ev.pointerId);e.classList.add('down');try{e.setPointerCapture(ev.pointerId)}catch(_){}if(pids.size===1){ft=true;plook={id:ev.pointerId,x:ev.clientX,y:ev.clientY}}};
+ const up=ev=>{if(!pids.delete(ev.pointerId))return;if(!pids.size){e.classList.remove('down');ft=false;plook=null}else if(plook&&plook.id===ev.pointerId)plook=null};
+ const release=()=>{if(!pids.size)return;pids.clear();e.classList.remove('down');ft=false;plook=null};
+ BTN_RELEASES.push(release);
+ e.addEventListener('pointerdown',down,{passive:false});
+ e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up);e.addEventListener('lostpointercapture',up);
+}
+bind('bj',()=>{key.Space=1},()=>key.Space=0);bind('bch',()=>{if(P.inPlane)jumpPlane();else toggleChute()});bind('bc',()=>{P.cr=!P.cr;STM.slide()});bind('ba',()=>aim=!aim);bind('bheal',()=>healKey());bind('bshd',()=>shieldKey());bind('brl',()=>{const w=W[wi];if(!w.melee&&ammo[wi]>=w.mag){inspectHeldWeapon()}else{beginReload()}});bind('bn',()=>cycleW(1));bind('bd',()=>useK());
 addEventListener('touchstart',e=>{if(state!='play'||mapOpen||mochOpen)return;for(const t of e.changedTouches){if(t.target.classList.contains('b')||t.target.closest('#trainingHud,#slots'))continue;if(t.clientX<innerWidth*.4&&jt==null)jt={id:t.identifier,x:t.clientX,y:t.clientY};else if(look==null)look={id:t.identifier,x:t.clientX,y:t.clientY}}},{passive:true});
 addEventListener('touchmove',e=>{for(const t of e.changedTouches){if(jt&&t.identifier==jt.id){let dx=(t.clientX-jt.x)/45,dy=(t.clientY-jt.y)/45,l=Math.hypot(dx,dy);if(l>1){dx/=l;dy/=l}jx=dx;jz=dy;$('knob').style.transform=`translate(${dx*35}px,${dy*35}px)`}
  if(look&&t.identifier==look.id){P.yaw-=(t.clientX-look.x)*.006*settings.touch;P.pit=Math.max(-1.5,Math.min(1.5,P.pit-(t.clientY-look.y)*.006*settings.touch));look.x=t.clientX;look.y=t.clientY}}},{passive:true});
-addEventListener('touchend',e=>{for(const t of e.changedTouches){if(jt&&t.identifier==jt.id){jt=null;jx=jz=0;$('knob').style.transform=''}if(look&&t.identifier==look.id)look=null}});
+addEventListener('touchend',e=>{for(const t of e.changedTouches){if(jt&&t.identifier==jt.id){jt=null;jx=jz=0;$('knob').style.transform=''}if(look&&t.identifier==look.id)look=null}if(!e.touches.length)releaseAllButtons()});
+addEventListener('pointermove',e=>{if(!plook||e.pointerId!==plook.id)return;P.yaw-=(e.clientX-plook.x)*.006*settings.touch;P.pit=Math.max(-1.5,Math.min(1.5,P.pit-(e.clientY-plook.y)*.006*settings.touch));plook.x=e.clientX;plook.y=e.clientY},{passive:true});
+addEventListener('pointercancel',releaseAllButtons);
 
 /* v42: cura e escudo */
 const inv={band:0,med:0,shs:0,shb:0},HI={
@@ -1234,7 +1257,10 @@ function drive(dt,fw,sd){const c=P.car,h=c.k=='h',mx=h?15:32;c.v+=fw*(h?18:20)*d
 let inspectUntil=0,inspectWeapon=-1;
 function inspectHeldWeapon(){if(state!=='play'||!P.alive||!P.landed||P.car||mapOpen||mochOpen||rel>0||P.use)return;inspectWeapon=wi;inspectUntil=performance.now()+1450}
 addEventListener('keydown',e=>{if(e.code==='KeyJ'&&!e.repeat)inspectHeldWeapon()});
-$('inspectButton').addEventListener('click',inspectHeldWeapon);
+let inspectPointerAt=0;
+function inspectPointer(){inspectPointerAt=performance.now();inspectHeldWeapon()}
+$('inspectButton').addEventListener('click',()=>{if(performance.now()-inspectPointerAt>500)inspectHeldWeapon()});
+bind('inspectButton',inspectPointer);
 function startGame(practice=false,continueDuel=false){
  inspectUntil=0;
  preloadRadioAudio();sfxPreload();
@@ -3161,7 +3187,7 @@ function hitReset(){for(const n of hitNums.values())n.el.remove();hitNums.clear(
  function updatePanel(){const sv=$('hSzV'),ov=$('hOpV'),tip=$('hudTip'),list=$('hudList'),title=$('hudTitle');if(sv)sv.textContent=Math.round(cfg.size*100)+'%';if(ov)ov.textContent=Math.round(cfg.op*100)+'%';if(title)title.textContent=selected?'Editor de HUD · '+label(selected):'Editor de HUD';if(tip)tip.textContent=selected?'Selecionado: '+label(selected)+' · arraste para mover ou use ▾ para liberar a tela.':'Arraste qualquer botão para reposicionar.';if(list)for(const b of list.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.hudId===selected?'true':'false')}
  function apply(){IDS.forEach(applyOne);updatePanel()}
  function select(id){if(!els.has(id))return;selected=id;IDS.forEach(i=>{const e=els.get(i);if(e)e.classList.toggle('hudSel',i===id)});const b=$('hudList')?.querySelector('[data-hud-id="'+id+'"]');if(b&&b.scrollIntoView)b.scrollIntoView({block:'nearest'});updatePanel()}
- function openEditor(){document.exitPointerLock?.();edit=true;document.body.classList.add('hudEditing');apply()}
+ function openEditor(){document.exitPointerLock?.();clearControls();edit=true;document.body.classList.add('hudEditing');apply()}
  function closeEditor(){edit=false;drag=null;document.body.classList.remove('hudEditing');save()}
  function resetAll(){cfg={pos:{},size:1,op:1};selected=null;IDS.forEach(i=>{const e=els.get(i);if(e)e.classList.remove('hudSel')});if(sz)sz.value=1;if(op)op.value=1;apply();save()}
  function resetSelected(){if(!selected)return;delete cfg.pos[selected];applyOne(selected);save();updatePanel()}
